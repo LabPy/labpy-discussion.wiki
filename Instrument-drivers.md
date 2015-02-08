@@ -13,7 +13,11 @@ Without making any assumption about the final name or implementation, an instrum
 - Communication failures (unexpected timeout) should lead to a new attempt as some instruments are dumb. This behavior should be optional. @MatthieuDartiailh
 - Features should support a large range of possible validation methods (list of values, range, automatic conversion between user meaningful values and instrument values). @MatthieuDartiailh
 - Features should support units. @MatthieuDartiailh (Pint is a nice way to do that)
+- Use of units should be enabled/disabled through a configuration parameter. @alexforencich
 - Features should be easy to customize we can't possibly cover all corners cases. @MatthieuDartiailh
 - Drivers must support a hierarchical structure and multiple channels (corresponding either to the internal behavior of the instrument, or to the fact that it is indeed composed of different cards or components). This is not trivial for non-text based instruments. @MatthieuDartiailh
+- Drivers may be written in a single 'flat' module for simpler inheritance and ease of extending for related instruments, but still provide a hierarchical interface. @alexforencich (using something similar to python-ivi's PropertyCollection and IndexedPropertyCollection)
 - Base driver should be able to be composed to avoid too much code duplication. @MatthieuDartiailh
+- Interface and implementation should be separable to encourage uniformity among similar instruments. @alexforencich (similar to python-ivi's base classes)
 - As far as possible communication should be delegated to existing libraries to avoid re-inventing the wheel. @MatthieuDartiailh (I think Pyvisa with its multiple backends would be a nice choice).
+- Separate transport and protocol layers to reduce duplication. @alexforencich (similar to slave)
