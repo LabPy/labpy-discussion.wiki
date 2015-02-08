@@ -5,6 +5,8 @@ Without making any assumption about the final name, implementation or existence,
 * the transport layer takes care of the low level communication (reading, writing bytes)
 * the protocol level handle the formatting of messages and answers
 
+#Ideas : 
+
 - The library should support all kind of communications (not only text based). So far, the supported methods should be : @MatthieuDartiailh
   * text based (relying on VISA or not, and I mean the standard not the dll)
   * registry based (even if for those ones features might make less sense)
@@ -19,15 +21,15 @@ Without making any assumption about the final name, implementation or existence,
 - Use of units should be enabled/disabled through a configuration parameter. @alexforencich
 - Features should be easy to customize we can't possibly cover all corners cases. @MatthieuDartiailh
 
-Driver organisation : 
+##Driver organisation : 
 - Drivers must support a hierarchical structure and multiple channels (corresponding either to the internal behavior of the instrument, or to the fact that it is indeed composed of different cards or components). This is not trivial for non-text based instruments. @MatthieuDartiailh
 - Drivers may be written in a single 'flat' module for simpler inheritance and ease of extending for related instruments, but still provide a hierarchical interface. @alexforencich (using something similar to python-ivi's PropertyCollection and IndexedPropertyCollection)
 
-Driver inheritance : 
+##Driver inheritance : 
 - Base driver should be able to be composed to avoid too much code duplication. @MatthieuDartiailh
 - Interface and implementation should be separable to encourage uniformity among similar instruments. @alexforencich (similar to python-ivi's base classes)
 
-Communications : 
+##Communications : 
 - As far as possible communication should be delegated to existing libraries to avoid re-inventing the wheel. @MatthieuDartiailh (I think Pyvisa with its multiple backends would be a nice choice).
 - Separate transport and protocol layers to reduce duplication. @alexforencich (similar to slave)
 - Not sure what sense protocol makes for non-message based drivers @MatthieuDartiailh
