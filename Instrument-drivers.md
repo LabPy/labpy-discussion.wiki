@@ -4,6 +4,8 @@ Without making any assumption about the final name, implementation or existence,
 * an instrument property is referred to as a feature.
 * the transport layer takes care of the low level communication (reading, writing bytes)
 * the protocol level handle the formatting of messages and answers
+* a channel refers to a logical or physical part of an instrument which has an id use to route commands to it. The term is used by extension for how we implement it in the driver.
+* a subsystem is a kind of subdriver which can be a way to get a hierarchical structure in a driver.
 
 #Ideas : 
 
@@ -24,6 +26,7 @@ Without making any assumption about the final name, implementation or existence,
 ##Driver organisation : 
 - Drivers must support a hierarchical structure and multiple channels (corresponding either to the internal behavior of the instrument, or to the fact that it is indeed composed of different cards or components). This is not trivial for non-text based instruments. @MatthieuDartiailh
 - Drivers may be written in a single 'flat' module for simpler inheritance and ease of extending for related instruments, but still provide a hierarchical interface. @alexforencich (using something similar to python-ivi's PropertyCollection and IndexedPropertyCollection)
+- This might not always be possible for drivers needing channels because they are made of multiple cards (I have one use case in which the card to talk to must be selected before sending any order so I need a way to customize how the channel interact with the base driver). But we should provide a way to easily customize the channel when subclassing the driver. @MatthieuDartiailh
 
 ##Driver inheritance : 
 - Base driver should be able to be composed to avoid too much code duplication. @MatthieuDartiailh
