@@ -8,3 +8,4 @@ In order to keep LabPy repos in good shape, we will follow certain rules:
 1. When a commit/group of commits is ready, it will be merged into LabPy via a PR.
 1. We will let some times for other to comment on the PR.
 1. Users will rebase (not merge) to keep their forks in sync.
+1. The code should follow PEP8 standard to keep it uniform across contributers. @MatthieuDartiailh
