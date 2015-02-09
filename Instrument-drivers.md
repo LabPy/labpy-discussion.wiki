@@ -25,6 +25,7 @@ Without making any assumption about the final name, implementation or existence,
 
 ##Driver organisation : 
 - Drivers must support a hierarchical structure and multiple channels (corresponding either to the internal behavior of the instrument, or to the fact that it is indeed composed of different cards or components). This is not trivial for non-text based instruments. @MatthieuDartiailh
+- An array like container storing channel and supporting iteration would be nice. @MatthieuDartiailh
 - Drivers may be written in a single 'flat' class for simpler inheritance and ease of extending for related instruments, but still provide a hierarchical interface. @alexforencich (using something similar to python-ivi's PropertyCollection and IndexedPropertyCollection)
 - This might not always be possible for drivers needing channels because they are made of multiple cards (I have one use case in which the card to talk to must be selected before sending any order so I need a way to customize how the channel interact with the base driver). But we should provide a way to easily customize the channel when subclassing the driver. @MatthieuDartiailh
 
