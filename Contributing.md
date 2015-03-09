@@ -1,6 +1,6 @@
 **Python 2/3 support**:
 
-Labpy projects target Python 2.7 and > 3.2. It uses future for python 2/3 interoperability. Aggressive optimizations such as the use of future.utils.iteritems or future.utils.viewitems for small dictionaries are to be avoided.
+Labpy projects target Python 2.7 and > 3.3. It uses future for python 2/3 interoperability. Aggressive optimizations such as the use of future.utils.iteritems or future.utils.viewitems for small dictionaries are to be avoided.
 
 **Style rules** : (as decided by the @Labpy-owners)
 
